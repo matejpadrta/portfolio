@@ -3,7 +3,14 @@ window.OBSAH={
   "profile": {
     "name": "Matěj Padrta",
     "role": "Kameraman, režisér, střihač, colorista a fotograf",
-    "about": "Studuji mediální tvorbu na Creative Hill College ve Zlíně. Filmu se věnuji od roku 2021, kdy jsem v ZUŠ v Opavě se spolužáky natočil první film Masivní loupež. Jsem kameraman, režisér a střihač, příležitostně i herec. Graduji a fotím.",
+    "about": "Jsem kameraman, střihač a colorista a studuji mediální tvorbu na Creative Hill College ve Zlíně. Zajímá mě celá cesta obrazu, od práce s kamerou a světlem přes střih až po finální barevné korekce v DaVinci Resolve.\n\nNa krátkém filmu Moje Mosty (2024) jsem působil jako druhý kameraman, jeden ze střihačů, asistent kamery, osvětlovač a fotograf. Vedle filmu se věnuji také fotografii.\n\nNatáčím od roku 2021, kdy v ZUŠ v Opavě vznikl se spolužáky můj první film. Rád se zapojím do dalších filmových a fotografických projektů.",
+    "links": {
+      "csfd": "https://www.csfd.cz/tvurce/829014-matej-padrta/prehled/",
+      "fdb": "https://www.fdb.cz/osobnost/693121-matej-padrta",
+      "imdb": "https://www.imdb.com/name/nm15152448/",
+      "instagram": "https://www.instagram.com/createdby.matthew/",
+      "linkedin": "https://www.linkedin.com/in/matej-padrta/"
+    },
     "reel": "media/teaser.mp4",
     "reelPoster": "media/teaser.jpg",
     "reelTitle": "Moje Mosty (2024), teaser",

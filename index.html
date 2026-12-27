@@ -108,7 +108,18 @@ section{padding-top:96px;scroll-margin-top:0}
 #project{padding-top:80px;min-height:90vh;animation:in .5s}
 @keyframes in{from{opacity:0}}
 #project video,#project .poster{width:100%;max-height:80vh;object-fit:contain;background:#000}
-.stills{display:grid;gap:12px;margin-top:32px}.stills img{width:100%}
+.stills{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.stills img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.about{white-space:pre-line}
+#project h3{font:800 32px/1.2 var(--serif);margin:48px 0 0}
+#project .logo{width:min(100%,520px);height:auto}
+.zoom{display:block;width:100%;padding:0;border:0;cursor:zoom-in}
+.filmdata{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;align-items:flex-start}
+.filmdata>img{width:min(100%,360px)}
+.filmdata dl{flex:1 1 320px;margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;align-content:start}
+.filmdata dt{color:var(--mute)}.filmdata dd{margin:0}
+@media(max-width:600px){.filmdata dl{grid-template-columns:1fr;gap:0}.filmdata dd{margin-bottom:10px}}
+#zoom{width:auto;max-width:96vw;padding:8px}#zoom img{max-width:92vw;max-height:82vh}
+#zoom form{display:flex;justify-content:flex-end;margin-bottom:8px}
 #barcode{display:flex;height:72px;background:var(--panel)}
 #barcode a,#barcode span{flex:1;min-width:0;transition:flex-grow .35s}
 #barcode a:hover,#barcode a:focus-visible{flex-grow:6}
@@ -116,7 +127,7 @@ section{padding-top:96px;scroll-margin-top:0}
 .strip.grid{display:block;columns:3 280px;column-gap:16px;overflow:visible}
 .grid .ph{break-inside:avoid;margin-bottom:24px}.grid .ph img{height:auto}
 @media(hover:hover){.grid .ph img{transition:opacity .3s}.grid:hover .ph:not(:hover) img{opacity:.35}}
-#o-mne .about{font:300 clamp(22px,2.6vw,32px)/1.5 Archivo,system-ui,sans-serif;max-width:34ch}
+#o-mne .about{font:300 clamp(18px,1.7vw,22px)/1.55 Archivo,system-ui,sans-serif;max-width:60ch}
 body{padding-bottom:52px}
 #timeline{position:fixed;z-index:4;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#141414;border-top:1px solid var(--line)}
 #tc{font-size:15px;font-variant-numeric:tabular-nums;min-width:11ch}
@@ -167,6 +178,11 @@ nav a:hover,nav a[aria-current]{text-decoration-color:var(--accent);text-decorat
 #kontakt ::selection,#kontakt::selection{background:#0e0c06;color:#f2c230}
 #kontakt :focus-visible{outline-color:#0e0c06}#kontakt button:hover{border-color:#0e0c06}
 .about{line-height:1.6}
+#links{list-style:none;margin:8px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+#links a,#links div{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--edge);text-decoration:none;color:var(--ink);height:100%;box-sizing:border-box}
+#links a:hover,#links a:focus-visible{background:#0e0c06;color:#f2c230}
+#links div{border-style:dashed;color:var(--mute)}
+#links span{display:grid;line-height:1.35;overflow-wrap:anywhere}#links b{font:800 26px/1.2 var(--serif)}#links small{font-size:14px}
 html:not(.hz) #kontakt{padding:48px 24px 64px;margin-top:96px}
 </style>
 <div id="barcode"></div><p class="barnote" id="barnote"></p>
@@ -178,7 +194,7 @@ html:not(.hz) #kontakt{padding:48px 24px 64px;margin-top:96px}
 <div class="strip" id="photos" tabindex="0"><p class="empty">Fotografie se připravují.</p></div><div class="arrows" id="arrows" hidden><button id="prev">Předchozí</button><button id="next">Další</button></div></section>
 <style>.about{max-width:64ch;white-space:pre-line}footer{padding:96px 24px 48px}</style>
 <section id="o-mne"><div class="head"><h2>O mně</h2><button id="editProfile" hidden>Upravit texty</button></div><p class="about" id="about">Stojím za kamerou a dokončuji obraz v gradingu. Fotím.</p></section>
-<section id="kontakt"><div class="head"><h2>Kontakt</h2></div><p class="about" id="contact">Kontakt brzy doplním.</p><button id="bigmail" hidden></button><p id="mailstate" role="status"></p></section>
+<section id="kontakt"><div class="head"><h2>Kontakt</h2></div><p class="about" id="contact">Kontakt brzy doplním.</p><ul id="links"></ul><button id="bigmail" hidden></button><p id="mailstate" role="status"></p></section>
 </main></div></div>
 <footer class="w"></footer>
 </div>
@@ -254,7 +270,7 @@ function tools(w){
   b('Posunout nahoru',()=>moveUp(w));
   const d=el('button',{textContent:'Smazat'});
   d.onclick=async()=>{if(d.textContent==='Smazat'){d.textContent='Opravdu smazat?';return}
-    try{await db.doc('works/'+w.id).delete();for(const k of[w.image,w.before,w.video,...stillsOf(w)])if(k)await assets.delete(k).catch(()=>{})}catch(e){fail(e)}};
+    try{await db.doc('works/'+w.id).delete();for(const k of[w.image,w.before,w.video,w.poster,w.logo,...stillsOf(w),...(w.bts||[])])if(k)await assets.delete(k).catch(()=>{})}catch(e){fail(e)}};
   t.append(d);return t;
 }
 const fail=e=>{const d=$('view');$('vbody').replaceChildren(el('p',{textContent:'Uložení se nepovedlo: '+(e.message||e.code)}));if(!d.open)d.showModal()};
@@ -291,7 +307,7 @@ function render(){
   $('role').textContent=profile.role||'Filmař, kameraman, colorista a fotograf';
   $('about').textContent=profile.about||'Stojím za kamerou a dokončuji obraz v gradingu. Fotím.';
   $('contact').textContent=[profile.email,profile.social].filter(Boolean).join('\n')||'Kontakt brzy doplním.';
-  $('bigmail').hidden=!profile.email;$('bigmail').textContent=profile.email||'';$('contact').textContent=profile.social||(profile.email?'Klikni na adresu a zkopíruje se.':'Kontakt brzy doplním.');hero();player();route();
+  $('bigmail').hidden=!profile.email;$('bigmail').textContent=profile.email||'';$('contact').textContent=profile.social||(profile.email?'Klikni na adresu a zkopíruje se.':'Najdeš mě tady.');links();hero();player();route();
 }
 let grid=false;
 $('layout').onclick=()=>{grid=!grid;$('photos').classList.toggle('grid',grid);$('layout').textContent=grid?'Zobrazit po jedné':'Zobrazit jako mřížku';$('arrows').hidden=grid};
@@ -315,6 +331,11 @@ function player(){
   const link=/^https:\/\//.test(w.link||'')&&el('a',{className:'btn',href:w.link,target:'_blank',rel:'noopener',textContent:/youtube|youtu\.be|vimeo|mystreetfilms/.test(w.link)?'Přehrát film':'Více o filmu'});
   $('player').replaceChildren(...[el('p',{className:'lead',textContent:'Hlavní film'}),media&&el('div',{className:'frame'},media),el('h3',{textContent:w.title}),el('p',{textContent:(w.note||'')+(w.art?' Obrázek je ilustrace, ne záběr z filmu.':'')}),el('div',{className:'acts'},el('a',{className:'btn',href:'#p-'+w.id,textContent:'O filmu'}),link),tools(w)].filter(Boolean));
 }
+function showZoom(id,alt){
+  let d=$('zoom');
+  if(!d){d=el('dialog',{id:'zoom'},el('form',{method:'dialog'},el('button',{textContent:'Zavřít'})),el('img'));document.body.append(d);d.onclick=e=>{if(e.target===d)d.close()}}
+  const m=d.querySelector('img');m.src=src(id);m.alt=alt;d.showModal();
+}
 /* stránka projektu na adrese #p-id; překreslí se jen při změně */
 let shown='',shownId;
 function route(){
@@ -331,11 +352,15 @@ function route(){
   const link=/^https:\/\//.test(w.link||'')&&el('p',{},el('a',{className:'btn',href:w.link,target:'_blank',rel:'noopener',textContent:/youtube|youtu\.be|vimeo|mystreetfilms/.test(w.link)?'Přehrát film':'Více o filmu'}));
   let add=null;
   if(edit){add=el('button',{textContent:'Přidat záběry',onclick:()=>openStills(w)})}
+  const logo=w.logo&&el('h2',{},Object.assign(img(w.logo,w.title),{className:'logo',loading:'eager'}));
+  const facts=(w.poster||w.facts)&&el('div',{className:'filmdata'},w.poster&&img(w.poster,'Plakát filmu '+w.title),w.facts&&el('dl',{},...w.facts.flatMap(({k,v:x})=>[el('dt',{textContent:k}),el('dd',{textContent:x})])));
+  const zoom=(id,alt)=>el('button',{className:'zoom',ariaLabel:'Zvětšit fotku',onclick:()=>showZoom(id,alt)},img(id,alt));
+  const bts=(w.bts||[]).length?[el('h3',{textContent:'Z natáčení'}),el('div',{className:'stills'},...w.bts.map(id=>zoom(id,'Z natáčení filmu '+w.title)))]:[];
   $('project').replaceChildren(el('p',{},el('a',{className:'btn',href:'#filmy',textContent:'Zpět na filmy'})),
-    el('h2',{textContent:w.title}),el('p',{textContent:w.note||''}),...[media,w.art&&el('p',{className:'empty',textContent:'Ilustrační obrázek, ne záběr z filmu.'}),pal(w),link].filter(Boolean),
-    el('p',{className:'about',textContent:w.text||''}),...[w.tech&&el('p',{className:'about empty',textContent:'Technika: '+w.tech}),add].filter(Boolean),
-    el('div',{className:'stills'},...stillsOf(w).map((id,i)=>el('div',{},img(id,w.title),edit&&el('button',{textContent:'Odebrat záběr',onclick:async()=>{
-      const{id:wid,...doc}=w;try{await db.doc('works/'+wid).set({...doc,stills:stillsOf(w).filter((_,n)=>n!==i)});await assets.delete(id).catch(()=>{})}catch(e){fail(e)}}})))));
+    logo||el('h2',{textContent:w.title}),el('p',{textContent:w.note||''}),...[media,media&&w.video&&w.videoLabel&&el('p',{className:'empty',textContent:w.videoLabel}),w.art&&el('p',{className:'empty',textContent:'Ilustrační obrázek, ne záběr z filmu.'}),pal(w),link].filter(Boolean),
+    el('p',{className:'about',textContent:w.text||''}),...[w.tech&&el('p',{className:'about empty',textContent:'Technika: '+w.tech}),add,facts,stillsOf(w).length&&el('h3',{textContent:'Záběry z filmu'})].filter(Boolean),
+    el('div',{className:'stills'},...stillsOf(w).map((id,i)=>el('div',{},zoom(id,'Záběr z filmu '+w.title),edit&&el('button',{textContent:'Odebrat záběr',onclick:async()=>{
+      const{id:wid,...doc}=w;try{await db.doc('works/'+wid).set({...doc,stills:stillsOf(w).filter((_,n)=>n!==i)});await assets.delete(id).catch(()=>{})}catch(e){fail(e)}}})))),...bts,...(w.credit?[el('p',{className:'empty',textContent:w.credit})]:[]));
   if(fresh)scrollTo({top:0,behavior:'instant'});
 }
 /* úvodní grading: obraz začne plochý a hranice přejede; pak ji řídí návštěvník */
@@ -421,6 +446,21 @@ $('prev').onclick=()=>slide(-1);$('next').onclick=()=>slide(1);
 $('photos').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}};
 $('close').onclick=()=>$('view').close();
 $('view').onclose=()=>$('vbody').replaceChildren();
+/* odkazy na profily: vlastní jednoduché ikonky; bez adresy se odkaz neklikne */
+function links(){
+  const svg=d=>'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const all=[['csfd','ČSFD','<path d="M3 9h18v11H3zM3 9l1-4 17 0-1 4M8 5l-2 4M14 5l-2 4"/>'],
+    ['imdb','IMDb','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1.7"/><circle cx="12" cy="16.5" r="1.7"/><circle cx="7.5" cy="12" r="1.7"/><circle cx="16.5" cy="12" r="1.7"/>'],
+    ['fdb','FDb','<path d="M4 6h16M4 12h16M4 18h16"/>'],
+    ['instagram','Instagram','<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>'],
+    ['linkedin','LinkedIn','<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>']];
+  const who={instagram:'createdby.matthew',linkedin:'Matěj Padrta'};
+  $('links').innerHTML=all.map(([k,name,d])=>{
+    const url=(profile.links||{})[k],ok=/^https:\/\//.test(url||'');
+    const body=svg(d)+'<span><b>'+name+'</b><small>'+(ok?(who[k]||'Matěj Padrta'):'odkaz doplním')+'</small></span>';
+    return '<li>'+(ok?'<a href="'+url.replace(/"/g,'%22')+'" target="_blank" rel="noopener">'+body+'</a>':'<div>'+body+'</div>')+'</li>';
+  }).join('');
+}
 $('bigmail').onclick=()=>navigator.clipboard.writeText(profile.email).then(()=>$('mailstate').textContent='E-mail zkopírován.').catch(()=>$('mailstate').textContent='Kopírování se nepovedlo, označ adresu ručně.');
 
 let submit,busy=false;
