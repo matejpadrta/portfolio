@@ -23,7 +23,7 @@ window.OBSAH={
       "order": 10,
       "title": "Moje Mosty",
       "note": "2024, drama a komedie, 12 min. Druhá kamera, střih, svícení, fotografie.",
-      "text": "Eliška se cítí sama a nepochopená, dokud jeden den věci nezmění. Malý Tomášek vidí svět růžovými brýlemi. Film se ptá, jak pohled na svět ovlivňuje nás i druhé. Vznikl na Letní Ambroziádě 2024 v Praze. Podílel jsem se jako druhá kamera, jeden ze střihačů, asistent kamery, osvětlovač a fotograf.",
+      "text": "Eliška se cítí sama. Má pocit, že ji nikdo nevnímá a nechápe.\n\nJeden den, a vše je jinak. Příběh osamělých duší, které hledají své místo v životě. Malý Tomášek vnímá svět růžově, je pro něj sladký jako lízátko. Jenže ani lízátko nemusí být tak dobré, jak na první pohled vypadá. Společná cesta Elišky a Tomáška ukáže, jak vnímání světa ovlivňuje všechny okolo nás i nás samotné. Cesty se spojují a rozdělují. Ale nakonec to, že se cítíš sám, neznamená, že sám opravdu jsi. Co když jsme v tom všichni tak nějak spolu?\n\nNa filmu jsem se podílel jako druhá kamera, jeden ze střihačů, asistent kamery, osvětlovač a fotograf. Vznikl na Letní Ambroziádě 2024 v Praze.",
       "tech": "",
       "link": "https://youtu.be/05GGQvtM3RM",
       "image": "media/moje-mosty.jpg",
@@ -34,6 +34,122 @@ window.OBSAH={
         "#474544",
         "#556d7f",
         "#9b9a9a"
+      ],
+      "facts": [
+        {
+          "k": "Anglický název",
+          "v": "Bridges Beyond"
+        },
+        {
+          "k": "Země a rok",
+          "v": "Česká republika, 2024"
+        },
+        {
+          "k": "Délka",
+          "v": "11:38"
+        },
+        {
+          "k": "Formát obrazu",
+          "v": "2,39:1 Scope, 4K DCI"
+        },
+        {
+          "k": "Formát zvuku",
+          "v": "5.1 / 2.0"
+        },
+        {
+          "k": "Kinopremiéra",
+          "v": "31. 8. 2024"
+        },
+        {
+          "k": "Online od",
+          "v": "20. 10. 2024"
+        },
+        {
+          "k": "Hrají",
+          "v": "Veronika Fedorovič, Václav Havlíček, Nikolas Vihan"
+        },
+        {
+          "k": "Režie",
+          "v": "Daniel Kupsa, Tereza Mikulicová, Tereza Potůčková, Matouš Zimčík"
+        },
+        {
+          "k": "Scénář",
+          "v": "Tereza Mikulicová, Daniel Kupsa"
+        },
+        {
+          "k": "Kamera",
+          "v": "Pavel Vávra, Barbora Šedová, Martin Seidl, Matěj Padrta"
+        },
+        {
+          "k": "Střih",
+          "v": "Lukáš Roubíček, Adam Kuška, Barbora Šedová, Matěj Padrta, Martin Seidl"
+        },
+        {
+          "k": "Zvuk",
+          "v": "Marek Chudoba, Nikolas Vihan"
+        },
+        {
+          "k": "Masky",
+          "v": "Veronika Fedorovič, Tereza Potůčková, Tereza Mikulicová"
+        },
+        {
+          "k": "Kostýmy",
+          "v": "Tereza Potůčková, Tereza Mikulicová"
+        },
+        {
+          "k": "Producenti",
+          "v": "Daniel Kupsa, Pavel Vávra, Lukáš Roubíček"
+        }
+      ],
+      "credit": "Fotky, plakát a logo: © Umělecká agentura Ambrozia o.p.s., 2024",
+      "videoLabel": "Teaser",
+      "video": "media/moje-mosty/teaser-full.mp4",
+      "poster": "media/moje-mosty/plakat.jpg",
+      "logo": "media/moje-mosty/logo.png",
+      "stills": [
+        "media/moje-mosty/film01.jpg",
+        "media/moje-mosty/film02.jpg",
+        "media/moje-mosty/film03.jpg",
+        "media/moje-mosty/film04.jpg",
+        "media/moje-mosty/film05.jpg",
+        "media/moje-mosty/film06.jpg",
+        "media/moje-mosty/film07.jpg",
+        "media/moje-mosty/film08.jpg",
+        "media/moje-mosty/film09.jpg",
+        "media/moje-mosty/film10.jpg",
+        "media/moje-mosty/film11.jpg",
+        "media/moje-mosty/film12.jpg",
+        "media/moje-mosty/film13.jpg",
+        "media/moje-mosty/film14.jpg",
+        "media/moje-mosty/film15.jpg"
+      ],
+      "bts": [
+        "media/moje-mosty/bts01.jpg",
+        "media/moje-mosty/bts02.jpg",
+        "media/moje-mosty/bts03.jpg",
+        "media/moje-mosty/bts04.jpg",
+        "media/moje-mosty/bts05.jpg",
+        "media/moje-mosty/bts06.jpg",
+        "media/moje-mosty/bts07.jpg",
+        "media/moje-mosty/bts08.jpg",
+        "media/moje-mosty/bts09.jpg",
+        "media/moje-mosty/bts10.jpg",
+        "media/moje-mosty/bts11.jpg",
+        "media/moje-mosty/bts12.jpg",
+        "media/moje-mosty/bts13.jpg",
+        "media/moje-mosty/bts14.jpg",
+        "media/moje-mosty/bts15.jpg",
+        "media/moje-mosty/bts16.jpg",
+        "media/moje-mosty/bts17.jpg",
+        "media/moje-mosty/bts18.jpg",
+        "media/moje-mosty/bts19.jpg",
+        "media/moje-mosty/bts20.jpg",
+        "media/moje-mosty/bts21.jpg",
+        "media/moje-mosty/bts22.jpg",
+        "media/moje-mosty/bts23.jpg",
+        "media/moje-mosty/bts24.jpg",
+        "media/moje-mosty/bts25.jpg",
+        "media/moje-mosty/bts26.jpg"
       ]
     },
     {
