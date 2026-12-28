@@ -244,6 +244,9 @@ function wipe(after,before,isDemo){
   r.oninput=()=>box.style.setProperty('--p',r.value+'%');
   box.append(after,before,el('i'),r);return box;
 }
+/* úvodní video se rozehraje samo, pokud ho návštěvník nezastavil a nechce omezený pohyb */
+let reelStopped=false;
+function playReel(){const v=$('reel').querySelector('video');if(v&&!still&&!reelStopped&&!$('home').hidden)v.play().catch(()=>{})}
 const stillsOf=w=>Array.isArray(w.stills)?w.stills:[];
 const img=(id,alt)=>el('img',{src:src(id),alt:alt||'',loading:'lazy'});
 let heroKey;
@@ -254,13 +257,15 @@ function hero(){
   let m;
   if(profile.reel){m=el('video',{src:src(profile.reel),muted:true,loop:true,playsInline:true,autoplay:!still,preload:'auto',poster:profile.reelPoster?src(profile.reelPoster):''})}
   else m=demo(true);
+  if(profile.reel)m.defaultMuted=true;
   $('reel').replaceChildren(m);
+  if(profile.reel)playReel();
   $('pause').hidden=!profile.reel;$('pause').textContent=still?'Přehrát video':'Zastavit video';
   document.querySelector('.hero').classList.toggle('film',!!profile.reel);
   $('reelNote').textContent=profile.reel?(profile.reelTitle||''):'';$('reelNote').href=profile.reelLink||'#filmy';
   if(profile.reel){m.onplay=()=>$('pause').textContent='Zastavit video';m.onpause=()=>$('pause').textContent='Přehrát video'}
 }
-$('pause').onclick=()=>{const v=$('reel').querySelector('video');if(v)v.paused?v.play().catch(()=>{}):v.pause()};
+$('pause').onclick=()=>{const v=$('reel').querySelector('video');if(v){reelStopped=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()}};
 const pal=w=>w.colors&&el('div',{className:'pal'},...w.colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).map(c=>{const b=el('b');b.style.background=c;return b}));
 function tools(w){
   if(!edit)return null;
@@ -344,7 +349,7 @@ function route(){
   $('home').hidden=!!w;$('project').hidden=!w;
   if(key===shown)return;
   const fresh=shownId!==w?.id;shown=key;shownId=w?.id;
-  if(!w){$('project').replaceChildren();return}
+  if(!w){$('project').replaceChildren();playReel();return}
   const v=$('reel').querySelector('video');v?.pause();
   let media=null;
   if(w.video)media=el('video',{src:src(w.video),controls:true,playsInline:true,poster:w.image?src(w.image):''});
